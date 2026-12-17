@@ -91,23 +91,27 @@ function Faces({ people, size = 24, max = 4 }: { people: { avatar: string | null
   return (
     <span className="flex items-center">
       {people.slice(0, max).map((p, i) => (
-        <Photo key={i} src={p.avatar} className="rounded-full border-2 border-[#12121f]" />
+        <Photo key={i} src={p.avatar} className="rounded-full border-2 border-white/80 bg-white" />
       )).map((el, i) => (
         <span key={i} className="-ml-2 first:ml-0" style={{ width: size, height: size }}>
           {el}
         </span>
       ))}
-      {people.length > max && <span className="ml-1.5 text-[11px] text-white/60">+{people.length - max}</span>}
+      {people.length > max && <span className="ml-1.5 text-[11px] opacity-60">+{people.length - max}</span>}
     </span>
   );
 }
 
-function Chip({ active, onClick, children }: { active?: boolean; onClick: () => void; children: ReactNode }) {
+function Chip({ active, onClick, children, light }: { active?: boolean; onClick: () => void; children: ReactNode; light?: boolean }) {
   return (
     <button
       onClick={onClick}
       className={`flex shrink-0 items-center gap-1.5 rounded-full border px-4 py-2 text-[13px] font-medium transition ${
-        active ? "border-transparent bg-[#7c3aed] text-white" : "border-white/10 bg-[#171727] text-white/80 hover:bg-[#1f1f35]"
+        active
+          ? "border-transparent bg-[#7c3aed] text-white shadow"
+          : light
+            ? "border-black/10 bg-white text-[#14142b] shadow hover:bg-[#f1f0f5]"
+            : "border-white/10 bg-[#171727] text-white/80 hover:bg-[#1f1f35]"
       }`}
     >
       {children}
@@ -500,17 +504,17 @@ export default function AtlasApp() {
                 <div className="pointer-events-none absolute inset-x-0 top-0 z-[500] flex gap-2 overflow-x-auto p-3.5 pl-[68px]">
                   {filters.map((f) => (
                     <span key={f.id} className="pointer-events-auto">
-                      <Chip active={filter === f.id} onClick={() => setFilter(f.id)}>
+                      <Chip light active={filter === f.id} onClick={() => setFilter(f.id)}>
                         {f.icon} {f.label}
                       </Chip>
                     </span>
                   ))}
                 </div>
-                <button onClick={locate} aria-label="My location" className="absolute left-3.5 top-[116px] z-[500] flex h-[38px] w-[38px] items-center justify-center rounded-[10px] border border-white/10 bg-[#141424]/90">
+                <button onClick={locate} aria-label="My location" className="absolute left-3.5 top-[116px] z-[500] flex h-[38px] w-[38px] items-center justify-center rounded-[10px] border border-black/10 bg-white text-[#14142b] shadow">
                   <Crosshair size={18} />
                 </button>
                 {legend && (
-                  <div className="absolute right-3.5 top-16 z-[500] w-44 rounded-xl border border-white/10 bg-[#0f0f1c]/90 p-3 text-[12px] backdrop-blur">
+                  <div className="absolute right-3.5 top-16 z-[500] w-44 rounded-xl border border-black/10 bg-white/95 p-3 text-[12px] text-[#14142b] shadow backdrop-blur">
                     <div className="mb-2 flex items-center justify-between font-semibold">
                       Legend
                       <button onClick={() => setLegend(false)} aria-label="Hide legend">
@@ -524,13 +528,13 @@ export default function AtlasApp() {
                       ["#e11d48", "Events"],
                       ["#7c3aed", "Concerts"],
                     ].map(([c, l]) => (
-                      <div key={l} className="mt-1.5 flex items-center gap-2 text-white/80">
+                      <div key={l} className="mt-1.5 flex items-center gap-2 text-[#14142b]/80">
                         <span className="h-3 w-3 rounded-full" style={{ background: c }} /> {l}
                       </div>
                     ))}
                   </div>
                 )}
-                <div className="absolute bottom-3.5 left-3.5 z-[500] rounded-xl border border-white/10 bg-[#0f0f1c]/90 px-3 py-2 backdrop-blur">
+                <div className="absolute bottom-3.5 left-3.5 z-[500] rounded-xl border border-black/10 bg-white/95 px-3 py-2 text-[#14142b] shadow backdrop-blur">
                   <div className="mb-1.5 text-[12px] font-semibold">Your friends here</div>
                   <Faces people={friends} size={28} max={5} />
                 </div>

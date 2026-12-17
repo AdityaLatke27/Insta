@@ -90,7 +90,7 @@ export default function AtlasMap({ markers, selectedId, onSelect, user, fly }: P
       if (cancelled || !box.current) return;
       const map = L.map(box.current, { center: [PUNE.lat, PUNE.lng], zoom: 12, zoomControl: false, attributionControl: true });
       L.control.zoom({ position: "topleft" }).addTo(map);
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
         subdomains: "abcd",
         maxZoom: 19,
         attribution: "© OpenStreetMap · © CARTO",
@@ -115,7 +115,7 @@ export default function AtlasMap({ markers, selectedId, onSelect, user, fly }: P
     const layer = layerRef.current;
     if (!ready || !L || !layer) return;
     layer.clearLayers();
-    L.circle([user.lat, user.lng], { radius: 1800, color: "#6366f1", weight: 1, fillColor: "#6366f1", fillOpacity: 0.12, interactive: false }).addTo(layer);
+    L.circle([user.lat, user.lng], { radius: 1800, color: "#4f46e5", weight: 1, fillColor: "#6366f1", fillOpacity: 0.12, interactive: false }).addTo(layer);
     L.marker([user.lat, user.lng], {
       icon: L.divIcon({ className: "atlas-divicon", html: div("am-me"), iconSize: [18, 18], iconAnchor: [9, 9] }),
       interactive: false,
