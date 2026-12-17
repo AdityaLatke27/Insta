@@ -90,11 +90,20 @@ export default function AtlasMap({ markers, selectedId, onSelect, user, fly }: P
       if (cancelled || !box.current) return;
       const map = L.map(box.current, { center: [PUNE.lat, PUNE.lng], zoom: 12, zoomControl: false, attributionControl: true });
       L.control.zoom({ position: "topleft" }).addTo(map);
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+      const carto = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
         subdomains: "abcd",
         maxZoom: 19,
         attribution: "© OpenStreetMap · © CARTO",
       }).addTo(map);
+      // If the CARTO tiles can't load (blocked network, ad blocker), switch to plain OpenStreetMap tiles.
+      let failures = 0;
+      carto.on("tileerror", () => {
+        if (++failures === 3) {
+          map.removeLayer(carto);
+          L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap contributors" }).addTo(map);
+        }
+      });
+      setTimeout(() => map.invalidateSize(), 300);
       layerRef.current = L.layerGroup().addTo(map);
       mapRef.current = map;
       LRef.current = L;

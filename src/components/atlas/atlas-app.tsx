@@ -57,7 +57,7 @@ type Filter = "all" | "friends" | "places" | "concerts" | "events" | "saved";
 
 const DAY = 86_400_000;
 const btnPrimary = "rounded-full bg-gradient-to-r from-[#7c3aed] to-[#4f46e5] px-4 py-2 text-[13px] font-semibold text-white hover:brightness-110";
-const card = "rounded-2xl border border-white/10 bg-[#12121f]";
+const card = "rounded-2xl border border-black/10 bg-white shadow-sm";
 
 function usePersisted<T>(key: string, init: () => T) {
   const [value, setValue] = useState<T>(() => {
@@ -78,7 +78,7 @@ function usePersisted<T>(key: string, init: () => T) {
 function Photo({ src, className = "" }: { src?: string | null; className?: string }) {
   const [bad, setBad] = useState(false);
   return (
-    <div className={`overflow-hidden bg-gradient-to-br from-[#2a1d55] to-[#10223f] ${className}`}>
+    <div className={`overflow-hidden bg-gradient-to-br from-[#e4dcfb] to-[#d3e3fb] ${className}`}>
       {src && !bad && (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={src} alt="" loading="lazy" onError={() => setBad(true)} className="h-full w-full object-cover" draggable={false} />
@@ -111,7 +111,7 @@ function Chip({ active, onClick, children, light }: { active?: boolean; onClick:
           ? "border-transparent bg-[#7c3aed] text-white shadow"
           : light
             ? "border-black/10 bg-white text-[#14142b] shadow hover:bg-[#f1f0f5]"
-            : "border-white/10 bg-[#171727] text-white/80 hover:bg-[#1f1f35]"
+            : "border-black/10 bg-[#f1f0f7] text-[#14142b]/80 hover:bg-[#e6e4f0]"
       }`}
     >
       {children}
@@ -262,23 +262,23 @@ export default function AtlasApp() {
       <button onClick={() => openOnMap(s.place.id)} className="block w-full text-left">
         <div className="relative">
           <Photo src={s.place.photo} className={big ? "h-44 w-full" : "h-24 w-full"} />
-          {big && <span className="absolute left-3 top-3 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-semibold text-[#c4b5fd] backdrop-blur">{s.match}% match</span>}
+          {big && <span className="absolute left-3 top-3 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-semibold text-[#e9d5ff] backdrop-blur">{s.match}% match</span>}
         </div>
         <div className="p-3">
           <div className="truncate text-[15px] font-semibold">{s.place.name}</div>
-          <div className="mt-0.5 flex items-center gap-1 text-[12px] text-amber-300">
+          <div className="mt-0.5 flex items-center gap-1 text-[12px] text-amber-600">
             <Sparkles size={12} /> <span className="truncate">{s.reason}</span>
           </div>
-          <div className="mt-1.5 flex items-center gap-1 text-[12px] text-white/50">
-            <MapPin size={12} className="text-[#a78bfa]" /> {fmtKm(s.km)} · {s.place.area}
+          <div className="mt-1.5 flex items-center gap-1 text-[12px] text-[#14142b]/50">
+            <MapPin size={12} className="text-[#7c3aed]" /> {fmtKm(s.km)} · {s.place.area}
           </div>
         </div>
       </button>
       {big && (
-        <div className="flex items-center justify-between border-t border-white/10 px-3 py-2">
+        <div className="flex items-center justify-between border-t border-black/10 px-3 py-2">
           <Faces people={s.friends} size={22} max={3} />
-          <button onClick={() => (toggle(saved, setSaved, s.place.id), toast(savedSet.has(s.place.id) ? "Removed from saved" : "Saved to your Atlas"))} className="text-white/70 hover:text-white" aria-label="Save">
-            {savedSet.has(s.place.id) ? <BookmarkCheck size={18} className="text-[#a78bfa]" /> : <Bookmark size={18} />}
+          <button onClick={() => (toggle(saved, setSaved, s.place.id), toast(savedSet.has(s.place.id) ? "Removed from saved" : "Saved to your Atlas"))} className="text-[#14142b]/70 hover:text-[#14142b]" aria-label="Save">
+            {savedSet.has(s.place.id) ? <BookmarkCheck size={18} className="text-[#7c3aed]" /> : <Bookmark size={18} />}
           </button>
         </div>
       )}
@@ -291,15 +291,15 @@ export default function AtlasApp() {
         <Photo src={e.photo} className="h-28 w-28 rounded-xl" />
       </button>
       <div className="min-w-0 flex-1">
-        <div className="text-[11px] font-semibold uppercase tracking-wide text-[#a78bfa]">{e.kind === "concert" ? "Concert" : "Event"}</div>
+        <div className="text-[11px] font-semibold uppercase tracking-wide text-[#7c3aed]">{e.kind === "concert" ? "Concert" : "Event"}</div>
         <div className="truncate text-[16px] font-semibold">{e.title}</div>
-        <div className="mt-0.5 text-[12px] text-white/60">{eventWhen(e, now)}</div>
-        <div className="truncate text-[12px] text-white/60">{e.venue}</div>
+        <div className="mt-0.5 text-[12px] text-[#14142b]/60">{eventWhen(e, now)}</div>
+        <div className="truncate text-[12px] text-[#14142b]/60">{e.venue}</div>
         <div className="mt-2 flex items-center gap-2">
-          <button onClick={() => (toggle(going, setGoing, e.id), toast(goingSet.has(e.id) ? "Removed from your plans" : "Marked as interested. Your friends can see this."))} className={goingSet.has(e.id) ? "rounded-full bg-white/10 px-3.5 py-1.5 text-[12px] font-semibold" : btnPrimary + " !px-3.5 !py-1.5 !text-[12px]"}>
+          <button onClick={() => (toggle(going, setGoing, e.id), toast(goingSet.has(e.id) ? "Removed from your plans" : "Marked as interested. Your friends can see this."))} className={goingSet.has(e.id) ? "rounded-full bg-black/5 px-3.5 py-1.5 text-[12px] font-semibold" : btnPrimary + " !px-3.5 !py-1.5 !text-[12px]"}>
             {goingSet.has(e.id) ? "Interested ✓" : "Interested"}
           </button>
-          <span className="text-[12px] text-white/50">{e.friendsInterested + (goingSet.has(e.id) ? 1 : 0)} friends interested</span>
+          <span className="text-[12px] text-[#14142b]/50">{e.friendsInterested + (goingSet.has(e.id) ? 1 : 0)} friends interested</span>
         </div>
       </div>
     </div>
@@ -314,46 +314,46 @@ export default function AtlasApp() {
         <aside className={`${card} flex flex-col overflow-hidden`}>
           <div className="relative">
             <Photo src={place.photo} className="h-44 w-full" />
-            <span className="absolute left-3 top-3 flex items-center gap-1 rounded-full bg-[#7c3aed] px-2.5 py-1 text-[11px] font-semibold">
+            <span className="absolute left-3 top-3 flex items-center gap-1 rounded-full bg-[#7c3aed] px-2.5 py-1 text-[11px] font-semibold text-white">
               <Star size={11} /> {savedSet.has(place.id) ? "Favourite place" : CATEGORY_LABEL[place.category]}
             </span>
-            <button onClick={() => setSelected(null)} aria-label="Close" className="absolute right-3 top-3 rounded-full bg-black/60 p-1.5 backdrop-blur">
+            <button onClick={() => setSelected(null)} aria-label="Close" className="absolute right-3 top-3 rounded-full bg-black/60 p-1.5 text-white backdrop-blur">
               <X size={16} />
             </button>
           </div>
           <div className="space-y-3 p-4">
             <div>
               <h2 className="text-[20px] font-bold leading-6">{place.name}</h2>
-              <div className="mt-1 text-[13px] text-white/70">
-                <span className="text-amber-300">★</span> {place.rating} ({place.reviews} reviews) · {CATEGORY_LABEL[place.category]}
+              <div className="mt-1 text-[13px] text-[#14142b]/70">
+                <span className="text-amber-600">★</span> {place.rating} ({place.reviews} reviews) · {CATEGORY_LABEL[place.category]}
               </div>
-              <div className="text-[13px] text-white/60">
-                <MapPin size={13} className="mr-1 inline text-[#a78bfa]" />
+              <div className="text-[13px] text-[#14142b]/60">
+                <MapPin size={13} className="mr-1 inline text-[#7c3aed]" />
                 {place.area}, {PUNE.name} · {fmtKm(km)} away
               </div>
             </div>
-            <div className="flex items-center gap-2 border-t border-white/10 pt-3 text-[13px]">
+            <div className="flex items-center gap-2 border-t border-black/10 pt-3 text-[13px]">
               <Faces people={fr} size={26} max={3} />
               <span>{fr.length ? `${fr.length} friend${fr.length > 1 ? "s" : ""} ${fr.length > 1 ? "have" : "has"} been here` : "None of your friends yet. Be the first!"}</span>
             </div>
-            <p className="text-[13px] text-white/80">{place.blurb}</p>
+            <p className="text-[13px] text-[#14142b]/80">{place.blurb}</p>
             <div className="flex flex-wrap gap-2">
-              <button onClick={() => (toggle(saved, setSaved, place.id), toast(savedSet.has(place.id) ? "Removed from saved" : "Saved to your Atlas"))} className={savedSet.has(place.id) ? "flex items-center gap-1.5 rounded-full bg-[#7c3aed]/30 px-4 py-2 text-[13px] font-semibold text-[#c4b5fd]" : "flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-2 text-[13px] font-semibold"}>
+              <button onClick={() => (toggle(saved, setSaved, place.id), toast(savedSet.has(place.id) ? "Removed from saved" : "Saved to your Atlas"))} className={savedSet.has(place.id) ? "flex items-center gap-1.5 rounded-full bg-[#7c3aed]/30 px-4 py-2 text-[13px] font-semibold text-[#6d28d9]" : "flex items-center gap-1.5 rounded-full bg-black/5 px-4 py-2 text-[13px] font-semibold"}>
                 {savedSet.has(place.id) ? <BookmarkCheck size={15} /> : <Bookmark size={15} />} {savedSet.has(place.id) ? "Saved" : "Save"}
               </button>
               <button onClick={() => setFlexFor(place.id)} className={btnPrimary + " flex items-center gap-1.5"}>
                 <Sparkles size={15} /> Check in &amp; flex
               </button>
-              <button onClick={() => share(place.name, place.lat, place.lng)} aria-label="Share location" className="rounded-full bg-white/10 p-2.5">
+              <button onClick={() => share(place.name, place.lat, place.lng)} aria-label="Share location" className="rounded-full bg-black/5 p-2.5">
                 <Send size={15} />
               </button>
-              <a href={`https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`} target="_blank" rel="noreferrer" aria-label="Directions" className="rounded-full bg-white/10 p-2.5">
+              <a href={`https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`} target="_blank" rel="noreferrer" aria-label="Directions" className="rounded-full bg-black/5 p-2.5">
                 <Navigation size={15} />
               </a>
             </div>
-            <div className="flex border-b border-white/10 text-[13px]">
+            <div className="flex border-b border-black/10 text-[13px]">
               {(["posts", "friends", "about"] as const).map((t) => (
-                <button key={t} onClick={() => setPanelTab(t)} className={`flex-1 pb-2 font-medium capitalize ${panelTab === t ? "border-b-2 border-[#a78bfa] text-white" : "text-white/50"}`}>
+                <button key={t} onClick={() => setPanelTab(t)} className={`flex-1 pb-2 font-medium capitalize ${panelTab === t ? "border-b-2 border-[#7c3aed] text-[#14142b]" : "text-[#14142b]/50"}`}>
                   {t}
                 </button>
               ))}
@@ -367,17 +367,17 @@ export default function AtlasApp() {
             )}
             {panelTab === "friends" && (
               <ul className="space-y-2">
-                {fr.length === 0 && <li className="text-[13px] text-white/50">No friends have checked in here yet.</li>}
+                {fr.length === 0 && <li className="text-[13px] text-[#14142b]/50">No friends have checked in here yet.</li>}
                 {fr.map((f) => (
                   <li key={f.id} className="flex items-center gap-2 text-[13px]">
                     <Photo src={f.avatar} className="h-7 w-7 rounded-full" /> {f.name}
-                    <span className="ml-auto text-white/40">visited recently</span>
+                    <span className="ml-auto text-[#14142b]/40">visited recently</span>
                   </li>
                 ))}
               </ul>
             )}
             {panelTab === "about" && (
-              <dl className="space-y-1.5 text-[13px] text-white/70">
+              <dl className="space-y-1.5 text-[13px] text-[#14142b]/70">
                 <div>Vibe: {place.vibe}</div>
                 <div>Type: {CATEGORY_LABEL[place.category]}</div>
                 <div>Area: {place.area}</div>
@@ -392,27 +392,27 @@ export default function AtlasApp() {
         <aside className={`${card} overflow-hidden`}>
           <div className="relative">
             <Photo src={event.photo} className="h-44 w-full" />
-            <span className="absolute left-3 top-3 rounded-full bg-[#7c3aed] px-2.5 py-1 text-[11px] font-semibold">{event.kind === "concert" ? "♪ Concert" : "📅 Event"}</span>
-            <button onClick={() => setSelected(null)} aria-label="Close" className="absolute right-3 top-3 rounded-full bg-black/60 p-1.5 backdrop-blur">
+            <span className="absolute left-3 top-3 rounded-full bg-[#7c3aed] px-2.5 py-1 text-[11px] font-semibold text-white">{event.kind === "concert" ? "♪ Concert" : "📅 Event"}</span>
+            <button onClick={() => setSelected(null)} aria-label="Close" className="absolute right-3 top-3 rounded-full bg-black/60 p-1.5 text-white backdrop-blur">
               <X size={16} />
             </button>
           </div>
           <div className="space-y-3 p-4">
             <h2 className="text-[20px] font-bold leading-6">{event.title}</h2>
-            <div className="space-y-1 text-[13px] text-white/70">
-              <div><Clock size={13} className="mr-1.5 inline text-[#a78bfa]" />{eventWhen(event, now)}</div>
-              <div><MapPin size={13} className="mr-1.5 inline text-[#a78bfa]" />{event.venue} · {fmtKm(distanceKm(user, event))} away</div>
-              <div><Users size={13} className="mr-1.5 inline text-[#a78bfa]" />{event.friendsInterested + (goingSet.has(event.id) ? 1 : 0)} friends interested</div>
+            <div className="space-y-1 text-[13px] text-[#14142b]/70">
+              <div><Clock size={13} className="mr-1.5 inline text-[#7c3aed]" />{eventWhen(event, now)}</div>
+              <div><MapPin size={13} className="mr-1.5 inline text-[#7c3aed]" />{event.venue} · {fmtKm(distanceKm(user, event))} away</div>
+              <div><Users size={13} className="mr-1.5 inline text-[#7c3aed]" />{event.friendsInterested + (goingSet.has(event.id) ? 1 : 0)} friends interested</div>
             </div>
-            <p className="text-[13px] text-white/80">{event.blurb}</p>
+            <p className="text-[13px] text-[#14142b]/80">{event.blurb}</p>
             <div className="flex flex-wrap gap-2">
-              <button onClick={() => (toggle(going, setGoing, event.id), toast(goingSet.has(event.id) ? "Removed from your plans" : "Marked as interested. Your friends can see this."))} className={goingSet.has(event.id) ? "rounded-full bg-white/10 px-4 py-2 text-[13px] font-semibold" : btnPrimary}>
+              <button onClick={() => (toggle(going, setGoing, event.id), toast(goingSet.has(event.id) ? "Removed from your plans" : "Marked as interested. Your friends can see this."))} className={goingSet.has(event.id) ? "rounded-full bg-black/5 px-4 py-2 text-[13px] font-semibold" : btnPrimary}>
                 {goingSet.has(event.id) ? "Interested ✓" : "Interested"}
               </button>
-              <button onClick={() => share(event.title, event.lat, event.lng)} className="flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-2 text-[13px] font-semibold">
+              <button onClick={() => share(event.title, event.lat, event.lng)} className="flex items-center gap-1.5 rounded-full bg-black/5 px-4 py-2 text-[13px] font-semibold">
                 <Send size={15} /> Invite friends
               </button>
-              <a href={`https://www.google.com/maps/dir/?api=1&destination=${event.lat},${event.lng}`} target="_blank" rel="noreferrer" aria-label="Directions" className="rounded-full bg-white/10 p-2.5">
+              <a href={`https://www.google.com/maps/dir/?api=1&destination=${event.lat},${event.lng}`} target="_blank" rel="noreferrer" aria-label="Directions" className="rounded-full bg-black/5 p-2.5">
                 <Navigation size={15} />
               </a>
             </div>
@@ -441,7 +441,7 @@ export default function AtlasApp() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#0a0a14] pb-28 text-white md:pb-10">
+    <div className="min-h-screen bg-[#f4f3fa] pb-28 text-[#14142b] md:pb-10">
       <div className="mx-auto max-w-[1500px] space-y-4 p-4 md:p-6">
         {/* header */}
         <header className="flex flex-wrap items-center gap-4">
@@ -451,12 +451,12 @@ export default function AtlasApp() {
             </span>
             <div>
               <h1 className="text-[26px] font-extrabold leading-7 tracking-wide">ATLAS</h1>
-              <p className="text-[12px] text-white/60">Your world. Your people. Your next experience.</p>
+              <p className="text-[12px] text-[#14142b]/60">Your world. Your people. Your next experience.</p>
             </div>
           </div>
-          <form onSubmit={(e) => (e.preventDefault(), submitSearch())} className="order-3 flex min-w-[240px] flex-1 items-center gap-3 rounded-full border border-white/10 bg-[#12121f] px-5 py-3 md:order-none md:max-w-[560px] md:mx-auto">
-            <Search size={18} className="text-white/60" />
-            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search cities, places, friends..." className="w-full bg-transparent text-[14px] outline-none placeholder:text-white/40" />
+          <form onSubmit={(e) => (e.preventDefault(), submitSearch())} className="order-3 flex min-w-[240px] flex-1 items-center gap-3 rounded-full border border-black/10 bg-white px-5 py-3 md:order-none md:max-w-[560px] md:mx-auto">
+            <Search size={18} className="text-[#14142b]/60" />
+            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search cities, places, friends..." className="w-full bg-transparent text-[14px] outline-none placeholder:text-[#14142b]/40" />
             {query && (
               <button type="button" onClick={() => setQuery("")} aria-label="Clear">
                 <X size={16} />
@@ -464,14 +464,14 @@ export default function AtlasApp() {
             )}
           </form>
           <div className="relative ml-auto">
-            <button onClick={() => setCityMenu((v) => !v)} className="flex items-center gap-2 rounded-full border border-white/10 bg-[#12121f] px-4 py-2.5 text-[14px] font-medium">
-              <MapPin size={16} className="text-[#a78bfa]" /> {PUNE.name} <ChevronDown size={14} />
+            <button onClick={() => setCityMenu((v) => !v)} className="flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-2.5 text-[14px] font-medium">
+              <MapPin size={16} className="text-[#7c3aed]" /> {PUNE.name} <ChevronDown size={14} />
             </button>
             {cityMenu && (
-              <div className="absolute right-0 z-30 mt-2 w-44 rounded-xl border border-white/10 bg-[#171727] p-1.5 text-[13px] shadow-xl">
-                <div className="rounded-lg bg-white/10 px-3 py-2">Pune ✓</div>
+              <div className="absolute right-0 z-30 mt-2 w-44 rounded-xl border border-black/10 bg-[#f1f0f7] p-1.5 text-[13px] shadow-xl">
+                <div className="rounded-lg bg-black/5 px-3 py-2">Pune ✓</div>
                 {["Mumbai", "Bengaluru", "Delhi"].map((c) => (
-                  <button key={c} onClick={() => (setCityMenu(false), toast(`Atlas is coming to ${c} soon.`))} className="block w-full rounded-lg px-3 py-2 text-left text-white/50 hover:bg-white/5">
+                  <button key={c} onClick={() => (setCityMenu(false), toast(`Atlas is coming to ${c} soon.`))} className="block w-full rounded-lg px-3 py-2 text-left text-[#14142b]/50 hover:bg-black/5">
                     {c} · soon
                   </button>
                 ))}
@@ -487,7 +487,7 @@ export default function AtlasApp() {
               key={t.id}
               onClick={() => setView(t.id)}
               className={`flex shrink-0 items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-semibold transition ${
-                view === t.id ? "bg-gradient-to-r from-[#7c3aed] to-[#4f46e5] shadow-[0_0_18px_rgba(124,58,237,0.45)]" : "border border-white/10 bg-[#12121f] text-white/80 hover:bg-[#1a1a2e]"
+                view === t.id ? "bg-gradient-to-r from-[#7c3aed] to-[#4f46e5] text-white shadow-[0_0_18px_rgba(124,58,237,0.35)]" : "border border-black/10 bg-white text-[#14142b]/80 hover:bg-[#f1f0f7]"
               }`}
             >
               {t.icon} {t.label}
@@ -499,7 +499,7 @@ export default function AtlasApp() {
         {view === "map" && (
           <>
             <div className={`grid gap-4 ${detail ? "xl:grid-cols-[1fr_380px]" : ""}`}>
-              <section className="relative isolate h-[520px] overflow-hidden rounded-2xl border border-white/10 xl:h-[560px]">
+              <section className="relative isolate h-[520px] overflow-hidden rounded-2xl border border-black/10 xl:h-[560px]">
                 <AtlasMap markers={markers} selectedId={selected} onSelect={onSelect} user={user} fly={fly} />
                 <div className="pointer-events-none absolute inset-x-0 top-0 z-[500] flex gap-2 overflow-x-auto p-3.5 pl-[68px]">
                   {filters.map((f) => (
@@ -550,15 +550,15 @@ export default function AtlasApp() {
               <section className={`${card} p-4`}>
                 <div className="mb-3 flex items-center justify-between">
                   <h3 className="flex items-center gap-2 text-[16px] font-bold"><Star size={18} className="fill-amber-400 text-amber-400" /> Places you&apos;ll love</h3>
-                  <button onClick={() => setView("foryou")} className="text-[12px] font-semibold text-[#a78bfa]">See all →</button>
+                  <button onClick={() => setView("foryou")} className="text-[12px] font-semibold text-[#7c3aed]">See all →</button>
                 </div>
                 <div className="grid grid-cols-3 gap-2.5">{ranked.slice(0, 3).map((s) => placeCard(s))}</div>
               </section>
 
               <section className={`${card} p-4`}>
                 <div className="mb-3 flex items-center justify-between">
-                  <h3 className="flex items-center gap-2 text-[16px] font-bold"><span className="text-[#a78bfa]">♪</span> Your artists are coming</h3>
-                  <button onClick={() => (setView("events"), setEventTab("concert"))} className="text-[12px] font-semibold text-[#a78bfa]">See all →</button>
+                  <h3 className="flex items-center gap-2 text-[16px] font-bold"><span className="text-[#7c3aed]">♪</span> Your artists are coming</h3>
+                  <button onClick={() => (setView("events"), setEventTab("concert"))} className="text-[12px] font-semibold text-[#7c3aed]">See all →</button>
                 </div>
                 <div className="flex gap-3">
                   <button onClick={() => openOnMap(myArtistShow.id)}>
@@ -566,10 +566,10 @@ export default function AtlasApp() {
                   </button>
                   <div className="flex min-w-0 flex-1 flex-col">
                     <div className="text-[15px] font-semibold leading-5">{myArtistShow.title}</div>
-                    <div className="mt-1 text-[12px] text-white/60">{eventWhen(myArtistShow, now)}</div>
-                    <div className="truncate text-[12px] text-white/60">{myArtistShow.venue}</div>
-                    <div className="mt-1 text-[12px] text-white/50">{myArtistShow.friendsInterested + (goingSet.has(myArtistShow.id) ? 1 : 0)} friends interested</div>
-                    <button onClick={() => (toggle(going, setGoing, myArtistShow.id), toast(goingSet.has(myArtistShow.id) ? "Removed from your plans" : "Marked as interested."))} className={`${goingSet.has(myArtistShow.id) ? "bg-white/10" : "bg-gradient-to-r from-[#7c3aed] to-[#4f46e5]"} mt-auto rounded-full px-4 py-2 text-[13px] font-semibold`}>
+                    <div className="mt-1 text-[12px] text-[#14142b]/60">{eventWhen(myArtistShow, now)}</div>
+                    <div className="truncate text-[12px] text-[#14142b]/60">{myArtistShow.venue}</div>
+                    <div className="mt-1 text-[12px] text-[#14142b]/50">{myArtistShow.friendsInterested + (goingSet.has(myArtistShow.id) ? 1 : 0)} friends interested</div>
+                    <button onClick={() => (toggle(going, setGoing, myArtistShow.id), toast(goingSet.has(myArtistShow.id) ? "Removed from your plans" : "Marked as interested."))} className={`${goingSet.has(myArtistShow.id) ? "bg-black/5" : "bg-gradient-to-r from-[#7c3aed] to-[#4f46e5]"} mt-auto rounded-full px-4 py-2 text-[13px] font-semibold`}>
                       {goingSet.has(myArtistShow.id) ? "Interested ✓" : "Interested"}
                     </button>
                   </div>
@@ -579,7 +579,7 @@ export default function AtlasApp() {
               <section className={`${card} p-4`}>
                 <div className="mb-3 flex items-center justify-between">
                   <h3 className="flex items-center gap-2 text-[16px] font-bold"><CalendarDays size={18} className="text-emerald-400" /> Happening in {PUNE.name}</h3>
-                  <button onClick={() => setView("events")} className="text-[12px] font-semibold text-[#a78bfa]">See all →</button>
+                  <button onClick={() => setView("events")} className="text-[12px] font-semibold text-[#7c3aed]">See all →</button>
                 </div>
                 <ul className="space-y-3">
                   {upcoming.filter((e) => e.kind === "event").slice(0, 3).map((e) => (
@@ -588,7 +588,7 @@ export default function AtlasApp() {
                         <Photo src={e.photo} className="h-12 w-12 shrink-0 rounded-xl" />
                         <span className="min-w-0">
                           <span className="block truncate text-[14px] font-semibold">{e.title}</span>
-                          <span className="block text-[12px] text-white/55">{eventWhen(e, now)} · {e.venue.split(",")[0]}</span>
+                          <span className="block text-[12px] text-[#14142b]/55">{eventWhen(e, now)} · {e.venue.split(",")[0]}</span>
                         </span>
                       </button>
                     </li>
@@ -597,7 +597,7 @@ export default function AtlasApp() {
               </section>
 
               {radar && (
-                <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#7c3aed] via-[#6d28d9] to-[#4c1d95] p-4">
+                <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#7c3aed] via-[#6d28d9] to-[#4c1d95] p-4 text-white">
                   <button onClick={() => setRadar(false)} aria-label="Dismiss" className="absolute right-3 top-3 text-white/80"><X size={16} /></button>
                   <h3 className="text-[24px] font-extrabold leading-7">Weekend<br />Radar ✨</h3>
                   <p className="mt-1 text-[12px] text-white/80">Curated just for you</p>
@@ -617,10 +617,10 @@ export default function AtlasApp() {
         {view === "foryou" && (
           <section className="space-y-4">
             <div className={`${card} flex flex-wrap items-center gap-3 p-4`}>
-              <Sparkles size={18} className="text-[#a78bfa]" />
+              <Sparkles size={18} className="text-[#7c3aed]" />
               <span className="text-[14px] font-semibold">Picked for you from</span>
               {["Your friends' visits", "Cafés you go to", "Artists you follow", "Saved places"].map((t) => (
-                <span key={t} className="rounded-full bg-white/10 px-3 py-1 text-[12px]">{t}</span>
+                <span key={t} className="rounded-full bg-black/5 px-3 py-1 text-[12px]">{t}</span>
               ))}
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{ranked.map((s) => placeCard(s, true))}</div>
@@ -638,7 +638,7 @@ export default function AtlasApp() {
             <div className="grid gap-4 lg:grid-cols-2">
               {upcoming.filter((e) => (eventTab === "all" ? true : eventTab === "going" ? goingSet.has(e.id) : e.kind === eventTab)).map(eventCard)}
             </div>
-            {eventTab === "going" && going.length === 0 && <p className="text-[14px] text-white/50">Tap Interested on an event and it shows up here.</p>}
+            {eventTab === "going" && going.length === 0 && <p className="text-[14px] text-[#14142b]/50">Tap Interested on an event and it shows up here.</p>}
           </section>
         )}
 
@@ -655,8 +655,8 @@ export default function AtlasApp() {
                   <Photo src={c.photo} className="h-40 w-full" />
                   <div className="space-y-1 p-3">
                     <div className="text-[15px] font-semibold">{c.name}</div>
-                    <div className="text-[12px] text-white/50">{ago(now - c.at)} · {c.audience === "public" ? "Public" : c.audience === "close" ? "Close friends" : "Friends"}{c.live ? " · Live" : ""}</div>
-                    {c.caption && <p className="text-[13px] text-white/80">{c.caption}</p>}
+                    <div className="text-[12px] text-[#14142b]/50">{ago(now - c.at)} · {c.audience === "public" ? "Public" : c.audience === "close" ? "Close friends" : "Friends"}{c.live ? " · Live" : ""}</div>
+                    {c.caption && <p className="text-[13px] text-[#14142b]/80">{c.caption}</p>}
                   </div>
                 </article>
               ))}
@@ -666,14 +666,14 @@ export default function AtlasApp() {
                   <article key={`m-${id}`} className={`${card} overflow-hidden`}>
                     <div className="relative">
                       <Photo src={p.gallery[0]} className="h-40 w-full" />
-                      <span className="absolute left-3 top-3 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-semibold backdrop-blur">On this day · {y} year{y > 1 ? "s" : ""} ago</span>
+                      <span className="absolute left-3 top-3 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur">On this day · {y} year{y > 1 ? "s" : ""} ago</span>
                     </div>
                     <div className="flex items-center justify-between gap-2 p-3">
                       <div>
                         <div className="text-[15px] font-semibold">{p.name}</div>
-                        <div className="text-[12px] text-white/50">with {friends.slice(0, 2).map((f) => f.name).join(" & ") || "friends"}</div>
+                        <div className="text-[12px] text-[#14142b]/50">with {friends.slice(0, 2).map((f) => f.name).join(" & ") || "friends"}</div>
                       </div>
-                      <button onClick={() => setFlexFor(p.id)} className="rounded-full bg-white/10 px-3 py-1.5 text-[12px] font-semibold">Go again</button>
+                      <button onClick={() => setFlexFor(p.id)} className="rounded-full bg-black/5 px-3 py-1.5 text-[12px] font-semibold">Go again</button>
                     </div>
                   </article>
                 );
@@ -689,13 +689,13 @@ export default function AtlasApp() {
               const pl = placeById(f.placeId)!;
               return (
                 <div key={f.id} className={`${card} flex items-center gap-3 p-3`}>
-                  <Photo src={f.avatar} className="h-12 w-12 shrink-0 rounded-full border-2 border-[#a78bfa]" />
+                  <Photo src={f.avatar} className="h-12 w-12 shrink-0 rounded-full border-2 border-[#7c3aed]" />
                   <div className="min-w-0 flex-1">
                     <div className="truncate text-[14px] font-semibold">{f.name}</div>
-                    <div className="truncate text-[12px] text-white/60">at {pl.name} · {ago(f.agoMinutes * 60000)}</div>
-                    <div className="text-[12px] text-white/40">{fmtKm(distanceKm(user, f))} from you</div>
+                    <div className="truncate text-[12px] text-[#14142b]/60">at {pl.name} · {ago(f.agoMinutes * 60000)}</div>
+                    <div className="text-[12px] text-[#14142b]/40">{fmtKm(distanceKm(user, f))} from you</div>
                   </div>
-                  <button onClick={() => (openOnMap(pl.id), setFilter("all"))} className="rounded-full bg-white/10 px-3 py-1.5 text-[12px] font-semibold">Show</button>
+                  <button onClick={() => (openOnMap(pl.id), setFilter("all"))} className="rounded-full bg-black/5 px-3 py-1.5 text-[12px] font-semibold">Show</button>
                   <button onClick={() => toast(`Meet-up ping sent to ${f.name}`)} className={btnPrimary + " !px-3 !py-1.5 !text-[12px]"}>Ping</button>
                 </div>
               );
@@ -703,7 +703,7 @@ export default function AtlasApp() {
           </section>
         )}
 
-        <p className="pt-2 text-center text-[11px] text-white/30">Atlas shows sample data for Pune. Map © OpenStreetMap contributors, © CARTO.</p>
+        <p className="pt-2 text-center text-[11px] text-[#14142b]/30">Atlas shows sample data for Pune. Map © OpenStreetMap contributors, © CARTO.</p>
       </div>
 
       {flexFor && (
@@ -746,37 +746,37 @@ function FlexModal({ initialPlace, user, onClose, onPost }: { initialPlace: stri
 
   return (
     <div className="fixed inset-0 z-[3000] flex items-end justify-center bg-black/70 p-0 sm:items-center sm:p-4" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div ref={ref} className="max-h-[92vh] w-full max-w-md overflow-y-auto rounded-t-3xl border border-white/10 bg-[#12121f] p-5 text-white sm:rounded-3xl">
+      <div ref={ref} className="max-h-[92vh] w-full max-w-md overflow-y-auto rounded-t-3xl border border-black/10 bg-white p-5 text-[#14142b] sm:rounded-3xl">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="flex items-center gap-2 text-[18px] font-bold"><Sparkles size={18} className="text-[#a78bfa]" /> Flex a location</h2>
+          <h2 className="flex items-center gap-2 text-[18px] font-bold"><Sparkles size={18} className="text-[#7c3aed]" /> Flex a location</h2>
           <button onClick={onClose} aria-label="Close"><X size={20} /></button>
         </div>
         <div className="relative mb-4 overflow-hidden rounded-2xl">
           <Photo src={p?.photo} className="h-40 w-full" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-          <div className="absolute bottom-3 left-3 right-3">
+          <div className="absolute bottom-3 left-3 right-3 text-white">
             <div className="text-[16px] font-bold">{p?.name ?? "My current location"}</div>
-            <div className="text-[12px] text-white/70">{p ? `${p.area}, Pune` : "Shared from your device"}</div>
+            <div className="text-[12px] text-[#14142b]/70">{p ? `${p.area}, Pune` : "Shared from your device"}</div>
           </div>
         </div>
-        <label className="mb-1 block text-[12px] font-semibold text-white/60">Where are you?</label>
-        <select value={where} onChange={(e) => setWhere(e.target.value)} className="mb-3 w-full rounded-xl border border-white/10 bg-[#1a1a2e] px-3 py-2.5 text-[14px] outline-none">
+        <label className="mb-1 block text-[12px] font-semibold text-[#14142b]/60">Where are you?</label>
+        <select value={where} onChange={(e) => setWhere(e.target.value)} className="mb-3 w-full rounded-xl border border-black/10 bg-[#f1f0f7] px-3 py-2.5 text-[14px] outline-none">
           <option value="here">📍 My current location</option>
           {PLACES.map((x) => (
             <option key={x.id} value={x.id}>{CATEGORY_ICON[x.category]} {x.name}</option>
           ))}
         </select>
-        <label className="mb-1 block text-[12px] font-semibold text-white/60">Caption</label>
-        <textarea value={caption} onChange={(e) => setCaption(e.target.value.slice(0, 140))} rows={2} placeholder="What's the vibe?" className="mb-3 w-full resize-none rounded-xl border border-white/10 bg-[#1a1a2e] px-3 py-2.5 text-[14px] outline-none placeholder:text-white/30" />
-        <label className="mb-1 block text-[12px] font-semibold text-white/60">Who can see it</label>
+        <label className="mb-1 block text-[12px] font-semibold text-[#14142b]/60">Caption</label>
+        <textarea value={caption} onChange={(e) => setCaption(e.target.value.slice(0, 140))} rows={2} placeholder="What's the vibe?" className="mb-3 w-full resize-none rounded-xl border border-black/10 bg-[#f1f0f7] px-3 py-2.5 text-[14px] outline-none placeholder:text-[#14142b]/30" />
+        <label className="mb-1 block text-[12px] font-semibold text-[#14142b]/60">Who can see it</label>
         <div className="mb-3 flex gap-2">
           {([["friends", "Friends"], ["close", "Close friends"], ["public", "Public"]] as const).map(([id, l]) => (
-            <button key={id} onClick={() => setAudience(id)} className={`flex-1 rounded-full px-3 py-2 text-[12px] font-semibold ${audience === id ? "bg-[#7c3aed]" : "bg-white/10"}`}>{l}</button>
+            <button key={id} onClick={() => setAudience(id)} className={`flex-1 rounded-full px-3 py-2 text-[12px] font-semibold ${audience === id ? "bg-[#7c3aed] text-white" : "bg-black/5"}`}>{l}</button>
           ))}
         </div>
-        <button onClick={() => setLive((v) => !v)} className="mb-4 flex w-full items-center justify-between rounded-xl bg-[#1a1a2e] px-3 py-3 text-left text-[13px]">
-          <span><b className="block text-[14px]"><Heart size={13} className="mr-1.5 inline text-rose-400" />Share live for 1 hour</b><span className="text-white/50">Friends can see you move on the map</span></span>
-          <span className={`flex h-6 w-11 items-center rounded-full p-0.5 transition ${live ? "bg-[#7c3aed]" : "bg-white/20"}`}><span className={`h-5 w-5 rounded-full bg-white transition ${live ? "translate-x-5" : ""}`} /></span>
+        <button onClick={() => setLive((v) => !v)} className="mb-4 flex w-full items-center justify-between rounded-xl bg-[#f1f0f7] px-3 py-3 text-left text-[13px]">
+          <span><b className="block text-[14px]"><Heart size={13} className="mr-1.5 inline text-rose-400" />Share live for 1 hour</b><span className="text-[#14142b]/50">Friends can see you move on the map</span></span>
+          <span className={`flex h-6 w-11 items-center rounded-full p-0.5 transition ${live ? "bg-[#7c3aed]" : "bg-black/20"}`}><span className={`h-5 w-5 rounded-full bg-white transition ${live ? "translate-x-5" : ""}`} /></span>
         </button>
         <button onClick={post} className={`${btnPrimary} w-full !py-3 !text-[14px]`}>Post to Atlas</button>
       </div>
