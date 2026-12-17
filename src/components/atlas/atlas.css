@@ -1,4 +1,15 @@
-.atlas-map { background: #e9e7e2; }
+.atlas-map {
+  /* Drawn street-grid backdrop: shows if map tiles can't load, so the map is never blank. */
+  background-color: #eae7df;
+  background-image:
+    linear-gradient(115deg, transparent 47%, #bfdcf2 47%, #bfdcf2 53%, transparent 53%),
+    linear-gradient(0deg, rgba(255, 255, 255, 0.9) 3px, transparent 3px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.9) 3px, transparent 3px),
+    linear-gradient(0deg, rgba(255, 255, 255, 0.55) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.55) 1px, transparent 1px);
+  background-size: 100% 100%, 160px 160px, 160px 160px, 40px 40px, 40px 40px;
+}
+.atlas-map .leaflet-tile-pane { opacity: 1; }
 .atlas-map .leaflet-control-attribution { background: rgba(255, 255, 255, 0.75); color: #555; font-size: 9px; }
 .atlas-map .leaflet-control-attribution a { color: #6d28d9; }
 .atlas-divicon { background: none !important; border: none !important; }
