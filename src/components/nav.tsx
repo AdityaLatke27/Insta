@@ -19,6 +19,7 @@ import {
   Plus,
   Sun,
   Aperture,
+  Globe2,
   LogOut,
 } from "lucide-react";
 import { api, BASE_PATH } from "@/lib/client";
@@ -140,6 +141,7 @@ export function Sidebar() {
         </span>
       ),
     },
+    { label: "Atlas", href: "/atlas", active: is("/atlas"), icon: (a) => <Globe2 size={26} strokeWidth={a ? 2.6 : 1.8} /> },
     { label: "Create", onClick: () => setCreateOpen(true), active: false, icon: () => <SquarePlus size={26} strokeWidth={1.8} /> },
     {
       label: "Profile",
@@ -237,6 +239,7 @@ export function BottomNav() {
           <Dot show={unread.messages > 0} />
         </span>,
       )}
+      {tab("/atlas", "Atlas", active("/atlas"), <Globe2 size={26} strokeWidth={w(active("/atlas"))} />)}
       {tab("/explore", "Search", active("/explore"), <Search size={26} strokeWidth={w(active("/explore"))} />)}
       {tab(
         `/${me.username}`,

@@ -7,6 +7,13 @@ Step 1 of our challenge: this is the baseline front end, copied from
 That repo has no license file, so ask its author before publishing or entering this anywhere as your own work.
 New features are added on top in later commits.
 
+## New: Atlas (`/atlas`)
+
+A map-first discovery tab, default city Pune: friends' live-ish locations, places ranked from your friends' visits and the cafés you go to,
+concerts by artists you follow, city events, a "Flex a location" check-in (friends / close friends / public, optional live sharing),
+saved places, Memories log and a Friends tab with meet-up pings. Data is sample data in `src/lib/atlas-data.ts` (edit photos/places there).
+Needs internet for the map tiles and photos.
+
 ## Run it
 
 ```bash

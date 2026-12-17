@@ -61,8 +61,8 @@
   --color-field: var(--field);
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-logo: var(--font-grand-hotel), cursive;
-  --breakpoint-xl: 1264px;
-  --breakpoint-lg: 1160px;
+  --breakpoint-xl: 79rem;
+  --breakpoint-lg: 72.5rem;
 }
 
 html,

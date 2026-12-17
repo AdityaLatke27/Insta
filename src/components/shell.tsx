@@ -20,7 +20,7 @@ export function Shell({ children }: { children: ReactNode }) {
       {!fullscreen && <Sidebar />}
       <main className={fullscreen ? "" : `${inThread ? "" : "pb-[var(--nav-h)]"} md:pb-0 md:pl-[72px] ${narrow ? "" : "xl:pl-[244px]"}`}>{children}</main>
       {!fullscreen && !inThread && <BottomNav />}
-      {!fullscreen && !narrow && <MessagesBubble />}
+      {!fullscreen && !narrow && !pathname.startsWith("/atlas") && <MessagesBubble />}
       <PostModal />
       <ShareModal />
       <CreateModal />
