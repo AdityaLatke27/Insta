@@ -1,0 +1,40 @@
+@keyframes irl-slide {
+  from { transform: translateX(40px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.irl-slide { animation: irl-slide 0.22s ease-out; }
+
+@keyframes irl-rise {
+  from { transform: translateY(14px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.irl-rise { animation: irl-rise 0.35s ease-out both; }
+
+@keyframes irl-pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.irl-pop { animation: irl-pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+
+@keyframes irl-confetti {
+  0% { transform: translate3d(0, -20px, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate3d(var(--dx), 105vh, 0) rotate(var(--rot)); opacity: 0.9; }
+}
+.irl-confetti { position: absolute; top: 0; width: 9px; height: 14px; border-radius: 2px; animation: irl-confetti var(--dur) ease-in var(--delay) both; pointer-events: none; }
+
+@keyframes irl-shine {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+.irl-shine { background-image: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%); background-size: 200% 100%; animation: irl-shine 2.2s linear infinite; }
+
+.irl-card { transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.irl-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28); }
+
+.irl-xp-fill { background: linear-gradient(90deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5); transition: width 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .irl-slide, .irl-rise, .irl-pop, .irl-confetti, .irl-shine { animation: none; }
+  .irl-card, .irl-xp-fill { transition: none; }
+}
